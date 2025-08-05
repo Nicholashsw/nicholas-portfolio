@@ -1,0 +1,45 @@
+---
+import { ContactScreen } from '@/features/contact';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const lang = 'en';
+
+const pageMeta = {
+  title: 'Contact Me',
+  description: "Let's discuss your project, a potential collaboration, or just chat about tech!",
+};
+
+const formTranslations = {
+  firstNameLabel: 'First Name',
+  lastNameLabel: 'Last Name',
+  emailLabel: 'Email',
+  messageLabel: 'Message',
+  firstNamePlaceholder: 'Your first name',
+  lastNamePlaceholder: 'Your last name',
+  emailPlaceholder: 'Your email address',
+  messagePlaceholder: 'Your message here...',
+  sendButtonLabel: 'Send',
+  toastSuccessMessageSent: 'Message sent successfully!',
+  toastErrorFailedToSend: 'Failed to send message.',
+  toastErrorUnexpected: 'An unexpected error occurred.',
+  toastErrorDetails: 'Error details:',
+  toastErrorValidationFailed: 'Form validation failed.',
+};
+
+const layoutProps = {
+  lang,
+  mainHeadingTitle: pageMeta.title,
+  mainHeadingDescription: pageMeta.description,
+  formTitle: 'Send a message',
+  formTranslations,
+  orSeparatorText: 'OR',
+  calendarTitle: 'Schedule a Meeting',
+  calendarDescription: 'Prefer to talk live? Book a slot directly in my calendar.',
+  calendarLinkLabel: 'See my calendar',
+  calendarUrl: import.meta.env.PUBLIC_GOOGLE_CALENDAR_URL,
+};
+---
+
+<BaseLayout pageTitle={pageMeta.title} pageDescription={pageMeta.description}>
+  <ContactScreen {...layoutProps} />
+</BaseLayout>
