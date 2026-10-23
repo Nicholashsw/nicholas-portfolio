@@ -39,9 +39,6 @@ const href = (p: TranslatedProject) =>
       <>
         {flagships.length > 0 && (
           <section class="mb-14">
-            <h2 class="text-xl font-semibold mb-6 text-muted-foreground uppercase tracking-wide">
-              Flagship research
-            </h2>
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {flagships.map((project) => (
                 <a
@@ -59,7 +56,7 @@ const href = (p: TranslatedProject) =>
                     imageAltText={project.imageAltText}
                   >
                     <p class="text-sm text-muted-foreground">
-                      {project.headline ?? project.description}
+                      {project.description}
                     </p>
                   </SectionCard>
                 </a>
@@ -94,7 +91,7 @@ const href = (p: TranslatedProject) =>
                       </div>
                     )}
                     <p class="text-sm text-muted-foreground">
-                      {project.headline ?? project.description}
+                      {project.description}
                     </p>
                   </SectionCard>
                 </a>

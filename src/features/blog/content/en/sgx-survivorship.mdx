@@ -6,7 +6,7 @@ pubDate: 2026-08-20
 heroImage:
   url: '../../../../assets/sgx/surv_bias_both_universes.png'
   alt: 'Delisting survivorship bias is negative in both universes'
-tags: ['quant', 'sgx', 'survivorship', 'fyp']
+tags: ['quant', 'sgx', 'survivorship']
 isDraft: false
 featured: true
 relatedPosts: []
@@ -22,4 +22,4 @@ None of this means survivorship handling doesn't matter for backtests. It matter
 
 So two biases, opposite signs, one lesson: on this market you cannot sign the error of a lazy universe in advance. Correcting membership costs a long-only investor about half their measured Sharpe; correcting delistings gives a little back; and a long-short investor is roughly insulated because the two legs absorb the correction symmetrically (on my 54-name point-in-time roster, the correction costs the long leg 5.43 pp/yr and pays the short leg 5.26).
 
-Every number here traces to an executed run on real vendor data; the verification ledger, the exclusions list, the code and the figures are in the project repository, github.com/Nicholashsw/sgx-multifactor-fyp. An earlier version of this page quoted a Sharpe correction of 0.98 to 0.61 and a composite IC of 0.075 from a first-pass run that was later superseded; the numbers above are from the corrected canonical runs, and the audit trail of what changed and why is in the repo's EXCLUSIONS.md.
+Every number here traces to an executed run on real vendor data; the verification ledger, the exclusions list, the code and the figures are in the project repository, github.com/Nicholashsw/sgx-multifactor. An earlier version of this page quoted a Sharpe correction of 0.98 to 0.61 and a composite IC of 0.075 from a first-pass run that was later superseded; the numbers above are from the corrected canonical runs, and the audit trail of what changed and why is in the repo's EXCLUSIONS.md.

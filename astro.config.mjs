@@ -22,6 +22,23 @@ console.log(`Using Mermaid strategy: ${mermaidStrategy}`);
 // https://astro.build/config
 export default defineConfig({
   site: 'https://nicholashong.dev',
+  // Projects taken off the site (still on GitHub) send old links to the project list.
+  redirects: {
+    '/projects/sgx-multifactor-fyp': '/projects/sgx-multifactor',
+    '/en/projects/sgx-multifactor-fyp': '/en/projects/sgx-multifactor',
+    '/projects/macro-var-research-lab': '/projects/macro-var',
+    '/en/projects/macro-var-research-lab': '/en/projects/macro-var',
+    '/projects/nkdsge-dsge': '/projects',
+    '/en/projects/nkdsge-dsge': '/en/projects',
+    '/projects/quant-macro-engine': '/projects',
+    '/en/projects/quant-macro-engine': '/en/projects',
+    '/projects/global-rates-rv': '/projects',
+    '/en/projects/global-rates-rv': '/en/projects',
+    '/projects/alpha-research-lab': '/projects',
+    '/en/projects/alpha-research-lab': '/en/projects',
+    '/projects/financial-ml-lab': '/projects',
+    '/en/projects/financial-ml-lab': '/en/projects',
+  },
   integrations: [
     react(),
     mdx({
