@@ -233,10 +233,10 @@ const projectsListUnsorted: Array<ProjectData> = [
   },
   {
     id: 'lowlatMm',
-    slug: 'lowlat-mm',
+    slug: 'market-making-engine',
     imageUrl: lowlat_move,
-    codeUrl: `${GH}/lowlat-mm`,
-    tags: ['C++20', 'Market Making', 'Low Latency'],
+    codeUrl: `${GH}/market-making-engine`,
+    tags: ['C++20', 'Market Making', 'Backtesting'],
     category: 'Systems / C++',
     capability: 'Systems / market microstructure',
     date: '2026-10-19',

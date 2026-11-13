@@ -24,6 +24,8 @@ export default defineConfig({
   site: 'https://nicholashong.dev',
   // Projects taken off the site (still on GitHub) send old links to the project list.
   redirects: {
+    '/projects/lowlat-mm': '/projects/market-making-engine',
+    '/en/projects/lowlat-mm': '/en/projects/market-making-engine',
     '/projects/sgx-multifactor-fyp': '/projects/sgx-multifactor',
     '/en/projects/sgx-multifactor-fyp': '/en/projects/sgx-multifactor',
     '/projects/macro-var-research-lab': '/projects/macro-var',

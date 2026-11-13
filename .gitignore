@@ -26,3 +26,4 @@ Archive.zip
 
 # Vercel build output (must be built fresh, never committed)
 .vercel
+.vscode/
