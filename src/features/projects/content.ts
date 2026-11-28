@@ -228,7 +228,7 @@ export const projectsContent = {
     caveats: [
       'Queue position is estimated, not exact.',
       'One contract, no fees, 21 days.',
-      'Preliminary: an order-level (L3) fill model is being built and is not validated yet.',
+      'Preliminary: an order-level (L3) replay is in progress. Its book reconstruction is checked against every exchange fill; its strategy P&L is counterfactual (no market impact, no implied liquidity).',
     ],
     keyFeatures: {},
     galleryImages: {
