@@ -27,7 +27,9 @@ const others = listed.filter((p) => !p.featured);
 const statusLabel = (p: TranslatedProject) =>
   p.status === 'negative-result'
     ? (d.statusNegativeResult ?? 'Negative result')
-    : null;
+    : p.status === 'preliminary'
+      ? (d.statusPreliminary ?? 'Preliminary')
+      : null;
 const href = (p: TranslatedProject) =>
   getRelativeLocaleUrl(lang, `/projects/${p.slug}`);
 ---

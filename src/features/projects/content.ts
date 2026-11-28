@@ -8,7 +8,7 @@ export const projectsContent = {
   sgxMultifactor: {
     title: 'Multi-Factor Equities on SGX',
     description: 'Classic stock-picking factors work in Singapore. Trading costs take almost all of it.',
-    headline: 'The signal is real, but after spreads and borrowing costs, 1.66% a month becomes 0.37%.',
+    headline: 'Before costs the composite earns 1.66% a month. After spreads and borrowing costs it earns 0.37%, which is not significant.',
     imageAltText: 'Cost waterfall for the SGX composite strategy',
     categoryText: 'Quantitative Research',
     dateText: 'October 2026',
@@ -21,13 +21,14 @@ export const projectsContent = {
       '65 variations tested, corrected for multiple testing, strategy frozen before writing up.',
     ],
     findings: [
-      'The factors predict returns (t = 5.2).',
+      'Before costs, the composite long-short earns 1.66% a month (t = 5.1), 2003 to 2026.',
       'Costs remove most of it: 1.66% → 0.92% after spreads → 0.61% after borrow limits → 0.37% after fees (t = 1.1).',
-      'Survivorship bias runs the other way in Singapore: most delistings are takeovers, which pay out.',
+      'Survivorship bias runs the other way in Singapore: dropping delisted stocks lowers returns rather than raising them.',
     ],
     caveats: [
       'Nothing survives multiple-testing correction.',
-      '49 delistings are still being checked.',
+      'Eight overlays (regimes, jumps, volatility targeting and others) were tested and none added risk-adjusted return.',
+      'The gross figure is for one preset weighting. The strategy was frozen on the 1995 to 2019 development window.',
     ],
     keyFeatures: {},
     galleryImages: {
@@ -37,7 +38,7 @@ export const projectsContent = {
       },
       exit_mix: {
         alt: 'SGX delisting exit mix',
-        caption: 'Most SGX delistings are takeovers, and takeovers pay on the way out. That is why the bias runs backwards.',
+        caption: 'How SGX delistings end. Takeovers pay shareholders on the way out, which is why the bias runs backwards.',
       },
       sti_core: {
         alt: 'STI-core book against the equal-weight STI',
@@ -51,7 +52,7 @@ export const projectsContent = {
   fxOptionsVrp: {
     title: 'FX Options VRP',
     description: 'Sixteen years of CME currency options. They cost more than the volatility that follows, like insurance.',
-    headline: 'Options are overpriced in 6 of 7 currencies. Sellers win most years, then lose it all in a year like 2022.',
+    headline: 'Implied volatility exceeds realised in 6 of 7 currencies, but the average premium is only marginally significant and 2022 lost in every currency.',
     imageAltText: 'Implied minus realised volatility by currency',
     categoryText: 'Derivatives Research',
     dateText: 'July 2026',
@@ -64,12 +65,13 @@ export const projectsContent = {
     ],
     findings: [
       'Overpriced in 6 of 7 currencies, most of all yen.',
-      'Selling the most expensive currency each day nearly doubles the payoff (t = 2.7).',
+      'Selling only the currency whose options look most expensive raises the mean payoff from 0.28 to 0.51 vol points (t = 2.41). It is the best of twelve rules tried, so it is not an out-of-sample result.',
       'Losses are rare but large: 2022 lost in every currency.',
     ],
     caveats: [
       'Payoffs from settlement prices, not tradeable P&L.',
       'No costs, hedging or margin.',
+      'The static premium has t = 1.79, below the usual 1.96.',
     ],
     keyFeatures: {},
     galleryImages: {
@@ -206,41 +208,41 @@ export const projectsContent = {
 
   lowlatMm: {
     title: 'Market Making',
-    description: 'A C++ market maker tested on 21 days of S&P 500 futures. It loses money, and the market\'s direction explains most of why.',
-    headline: 'It loses money under every fill assumption. The one great day was luck: the biggest selloff in the sample.',
-    imageAltText: 'Daily PnL against the ES move over 21 sessions',
+    description: 'A C++ market maker tested on 21 days of S&P 500 futures. It loses money under every fill assumption.',
+    headline: 'It loses money under every fill assumption. An earlier link between PnL and market direction turned out to be a rounding bug.',
+    imageAltText: 'Daily PnL against the ES move, before and after the mid fix',
     categoryText: 'Systems / C++',
     dateText: 'October 2026',
     detailedDescription: 'How much of a market-making backtest is the strategy, and how much is the fill assumption? Built in C++ and replayed on real CME order-book data.',
     whyItMatters: '',
     methodology: [
       'C++20 engine: order book, order management, risk limits, an exchange simulator with latency, and an inventory-aware quoter.',
-      'A second engine replays the same quotes under four fill rules, from "filled on touch" to "wait your turn in the queue".',
+      'Four fill rules, from "filled on touch" to "wait your turn in the queue", with a second implementation that checks the engine fill for fill.',
       '21 trading days of E-mini futures, Sep to Oct 2026.',
     ],
     findings: [
-      'It loses on average under every rule.',
-      'It gets short in rallies and long in selloffs; the day\'s move explains 58% of PnL.',
-      'Quoting more aggressively loses 14 times more, because those fills get picked off within a second.',
-      'The two engines match fill for fill, which caught an accounting bug.',
+      'With the mid carried in half-ticks, it loses on average under every rule: -US$7,708 a day under touch (t = -2.60) and -US$8,848 under the queue-proportional rule (t = -1.79).',
+      'The first version rounded the mid down onto the bid, which kept the quoter short and made PnL track the market (58% of variance). Fixing the mid removed that link (R² 0.00) and left the losses.',
+      'A more aggressive quoting rule, tuned on 10 days and tested once on 11, lost -US$70,928 a day against -US$5,003 for the baseline.',
     ],
     caveats: [
       'Queue position is estimated, not exact.',
-      'One contract, no fees.',
+      'One contract, no fees, 21 days.',
+      'Preliminary: an order-level (L3) fill model is being built and is not validated yet.',
     ],
     keyFeatures: {},
     galleryImages: {
       pnl_vs_move: {
-        alt: 'Daily PnL against the ES move over 21 sessions',
-        caption: 'Daily PnL against ES\'s open-to-close move, 21 sessions.',
+        alt: 'Daily PnL against the ES move, before and after the mid fix',
+        caption: 'Touch rule, 21 sessions. Left: the first version, where a rounded-down mid made PnL track the market. Right: with the mid fixed, the slope is gone and the losses remain.',
       },
       pnl_by_rule: {
         alt: 'Mean daily PnL by fill rule',
-        caption: 'Mean daily PnL by fill rule, with 16 Oct marked.',
+        caption: 'Mean daily PnL by fill rule in the first version of the engine, with 16 Oct marked.',
       },
       pnl_sample: {
         alt: 'ESZ6 on 16 Oct 2026: price, position and PnL',
-        caption: 'ESZ6 on 16 Oct 2026, filling on touch: price, net position and PnL.',
+        caption: 'ESZ6 on 16 Oct 2026, filling on touch, first version of the engine: price, net position and PnL. With the mid fixed, this day goes from +US$30,125 to -US$24,125.',
       },
     },
     challenges: '',

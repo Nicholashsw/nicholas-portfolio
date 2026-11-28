@@ -21,7 +21,7 @@ import lstm_stress from '@/assets/lstm/stress_vs_calm.png';
 import lstm_rmse from '@/assets/lstm/rmse_vs_zero.png';
 import lstm_ls from '@/assets/lstm/xs_ls_equity_curve.png';
 
-import lowlat_move from '@/assets/lowlat/pnl_vs_move.png';
+import lowlat_move from '@/assets/lowlat/pnl_vs_move_fixed_mid.png';
 import lowlat_rules from '@/assets/lowlat/pnl_by_rule.png';
 import lowlat_pnl from '@/assets/lowlat/pnl_sample.png';
 
@@ -242,12 +242,12 @@ const projectsListUnsorted: Array<ProjectData> = [
     date: '2026-10-19',
     featured: true,
     featuredRank: 2,
-    status: 'published',
+    status: 'preliminary',
     stack: ['C++20', 'CMake', 'Catch2', 'Python', 'Databento'],
     highlights: [
-      { label: 'Mean daily PnL, touch / queue', value: '−US$7,310 / −US$4,451' },
-      { label: 'Daily PnL explained by ES move', value: '58%' },
-      { label: 'Best day, touch vs queue', value: '+US$30,125 vs −US$4,663' },
+      { label: 'Mean daily PnL, touch / queue', value: '−US$7,708 / −US$8,848' },
+      { label: 'PnL explained by ES move after the mid fix', value: 'R² 0.00' },
+      { label: 'Days positive, touch', value: '5 of 21' },
       { label: 'Data', value: '21 sessions of ESZ6, Databento' },
     ],
     keyFeatures: [],

@@ -22,7 +22,9 @@ const statusText =
     ? (d.statusNegativeResult ?? 'Negative result')
     : status === 'in-progress'
       ? (d.statusInProgress ?? 'In progress')
-      : null;
+      : status === 'preliminary'
+        ? (d.statusPreliminary ?? 'Preliminary')
+        : (d.statusPublished ?? 'Completed');
 const backHref = (lang !== defaultLanguage ? '/' + lang : '') + '/projects';
 
 type Meta = { label: string; value: string; variant: 'default' | 'secondary' };
