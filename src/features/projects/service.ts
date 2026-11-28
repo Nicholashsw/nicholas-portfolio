@@ -160,19 +160,15 @@ const projectsListUnsorted: Array<ProjectData> = [
     slug: 'macro-var',
     imageUrl: mv_models,
     codeUrl: `${GH}/macro-var`,
-    paperUrl: '/papers/macro-var-consolidated.pdf',
+    paperUrl: '/papers/macro-var-01-var-selection-horserace.pdf',
     paperLabel: 'read paper',
     papers: [
       {
-        label: 'stage 1 working paper: specification and estimator',
+        label: 'study 1: specification search and model classes',
         url: '/papers/macro-var-01-var-selection-horserace.pdf',
       },
       {
-        label: 'stage 2 working paper: BVAR with constructed shocks',
-        url: '/papers/macro-var-02-bvar-shocks-density.pdf',
-      },
-      {
-        label: 'stage 3 working paper: VARX permutation study',
+        label: 'study 2: VARX permutation study',
         url: '/papers/macro-var-03-varx-permutation-study.pdf',
       },
     ],
@@ -185,10 +181,10 @@ const projectsListUnsorted: Array<ProjectData> = [
     status: 'published',
     stack: ['Python', 'statsmodels', 'scikit-learn', 'arch', 'FRED', 'ALFRED'],
     highlights: [
-      { label: 'Stages, one question', value: '3' },
+      { label: 'Studies', value: '2' },
       { label: 'Unique models in walk-forward', value: '1,014' },
-      { label: 'Estimators beating a univariate AR (MCS)', value: '0' },
-      { label: 'HP-filter endpoint look-ahead', value: '66% of cycle std' },
+      { label: 'Estimators shown to beat a univariate AR (MCS)', value: '0' },
+      { label: 'HP-filter look-ahead, policy rate', value: '80% of cycle std' },
     ],
     keyFeatures: [],
     galleryImages: [
