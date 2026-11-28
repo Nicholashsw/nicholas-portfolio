@@ -52,7 +52,7 @@ export const projectsContent = {
   fxOptionsVrp: {
     title: 'FX Options VRP',
     description: 'Sixteen years of CME currency options. They cost more than the volatility that follows, like insurance.',
-    headline: 'Implied volatility exceeds realised in 6 of 7 currencies, but the average premium is only marginally significant and 2022 lost in every currency.',
+    headline: 'Implied volatility exceeds realised in 6 of 7 currencies. Once the options are delta-hedged, the premium is close to zero after 2012.',
     imageAltText: 'Implied minus realised volatility by currency',
     categoryText: 'Derivatives Research',
     dateText: 'July 2026',
@@ -67,10 +67,11 @@ export const projectsContent = {
       'Overpriced in 6 of 7 currencies, most of all yen.',
       'Selling only the currency whose options look most expensive raises the mean payoff from 0.28 to 0.51 vol points (t = 2.41). It is the best of twelve rules tried, so it is not an out-of-sample result.',
       'Losses are rare but large: 2022 lost in every currency.',
+      'A delta-hedged short straddle each month earns 0.02 vol points per trade over 2010 to 2026 (t = 0.14): 0.83 in 2010 to 2012, −0.14 from 2013, before option bid-ask. Most of the gap to the proxy comes from measuring volatility instead of variance.',
     ],
     caveats: [
-      'Payoffs from settlement prices, not tradeable P&L.',
-      'No costs, hedging or margin.',
+      'Headline numbers are payoff proxies from settlement prices, not tradeable P&L.',
+      'The hedged backtest uses settlement marks and assumed costs; option bid-ask is not observed.',
       'The static premium has t = 1.79, below the usual 1.96.',
     ],
     keyFeatures: {},
@@ -230,6 +231,7 @@ export const projectsContent = {
       'With the mid carried in half-ticks, it loses on average under every rule: -US$7,708 a day under touch (t = -2.60) and -US$8,848 under the queue-proportional rule (t = -1.79).',
       'The first version rounded the mid down onto the bid, which kept the quoter short and made PnL track the market (58% of variance). Fixing the mid removed that link (R² 0.00) and left the losses.',
       'A more aggressive quoting rule, tuned on 10 days and tested once on 11, lost -US$70,928 a day against -US$5,003 for the baseline.',
+      'On CME euro and yen futures, with the order book rebuilt order by order: four quoting families chosen on January and tested once on July and August 2024, with member fees. None is profitable; the only significant result is a loss.',
     ],
     caveats: [
       'Queue position is estimated, not exact.',
