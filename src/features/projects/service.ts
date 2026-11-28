@@ -143,10 +143,10 @@ const projectsListUnsorted: Array<ProjectData> = [
     highlights: [
       {
         label: 'Same 2s10s book: momentum vs reversion',
-        value: '−0.79 vs +0.71',
+        value: '−0.79 vs +0.72',
       },
       { label: 'Duration momentum, net Sharpe', value: '0.68' },
-      { label: 'Curve vs baseline, DM p-values', value: '0.41 / 0.49' },
+      { label: 'Curve vs baseline, DM p-values', value: '0.40 / 0.49' },
       { label: 'Sample, net of costs', value: '2010–2026' },
     ],
     keyFeatures: [],
@@ -209,7 +209,7 @@ const projectsListUnsorted: Array<ProjectData> = [
     date: '2026-07-14',
     featured: true,
     featuredRank: 5,
-    status: 'published',
+    status: 'preliminary',
     stack: [
       'Python',
       'PyTorch',
@@ -219,7 +219,7 @@ const projectsListUnsorted: Array<ProjectData> = [
       'Bloomberg VBA',
     ],
     highlights: [
-      { label: 'S&P 500 constituents, 2005–2026', value: '518' },
+      { label: 'Stocks and ETFs, 2005–2026', value: '501 + 17' },
       { label: 'High-vol cross-sectional IC (t)', value: '0.044 (3.2)' },
       { label: 'Long-short Sharpe, gross → net', value: '2.09 → < 0' },
       { label: 'IC at a five-day horizon', value: '≈ 0' },

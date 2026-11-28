@@ -103,16 +103,20 @@ export const projectsContent = {
     whyItMatters: '',
     methodology: [
       'Six Treasury futures, stitched into continuous series.',
-      'Curve trades hedged daily against parallel moves in yields.',
+      'Curve trades DV01-neutral against parallel moves in yields, rebalanced monthly, scaled toward 10% volatility.',
       'One tick per side in costs.',
     ],
     findings: [
-      'Same trade: +0.71 Sharpe on reversal, −0.79 on trend.',
+      'Same trade: +0.72 Sharpe on reversal, −0.79 on trend.',
       'Plain duration momentum earns 0.68.',
-      'The curve trades don\'t statistically beat it.',
-      "Out of sample testing: mean reversion still works. When the curve leans too steep or inverted, the Fed's own next move tends to pull it back, and betting on that pull-back is what makes money.",
+      'The curve trades are not significantly better than it (Diebold-Mariano p = 0.40 and 0.49).',
+      'A walk-forward that fits the direction in one policy regime and trades the next keeps 2s10s positive in all three test regimes (pooled Sharpe 0.87, 2015 to 2026). It was not pre-registered.',
     ],
-    caveats: [],
+    caveats: [
+      'The mean-reversion direction was first seen on the full sample.',
+      'One tick per side; the 2-year note\'s cost is understated before 2019.',
+      'US only.',
+    ],
     keyFeatures: {},
     galleryImages: {
       signal_contrast: {
@@ -167,12 +171,12 @@ export const projectsContent = {
 
   lstmEquityForecasting: {
     title: 'LSTM',
-    description: 'An LSTM against eleven simpler models on 518 S&P 500 stocks. None beats guessing zero.',
-    headline: 'Nothing beats guessing a zero return. The one real signal shows up on stressful days, when trading costs the most.',
+    description: 'An LSTM against eleven simpler models on 501 S&P 500 stocks and 17 ETFs. None beats guessing zero by more than 0.16%.',
+    headline: 'Nothing beats guessing a zero return. The one possible signal shows up on stressful days, when trading costs the most.',
     imageAltText: 'Long-short Sharpe before and after costs on calm and stress days',
     categoryText: 'Machine Learning',
     dateText: 'July 2026',
-    detailedDescription: 'Does an LSTM predict daily stock returns better than simple models? 518 S&P 500 stocks, 2005 to 2026.',
+    detailedDescription: 'Does an LSTM predict daily stock returns better than simple models? 501 S&P 500 stocks and 17 ETFs, 2005 to 2026.',
     whyItMatters: '',
     methodology: [
       'Strict time order: train to 2021, test from 2023.',
@@ -180,12 +184,14 @@ export const projectsContent = {
       'Then a stock-ranking test split into calm and stressful days, with costs.',
     ],
     findings: [
-      'The best model barely matches guessing zero. The LSTM does worse.',
-      'On stressful days, LightGBM ranks stocks with real skill (t = 3.2).',
+      'The best model improves on guessing zero by 0.16% in RMSE. The LSTM is 3.6% worse.',
+      'On stressful days, LightGBM\'s stock ranking has an IC of 0.044 (t = 3.2), against 0.005 on calm days.',
       'That edge earns a 2.1 Sharpe before costs and loses money after them.',
     ],
     caveats: [
       'Today\'s S&P 500 members only, so survivorship bias is present.',
+      'The stress-day result is one of six regime-by-model cells, with plain t-statistics and no multiple-testing adjustment.',
+      'Only the compact LSTM (1 layer, 32 units) was scored; a larger one with lower validation loss was not.',
     ],
     keyFeatures: {},
     galleryImages: {
