@@ -231,7 +231,7 @@ export const projectsContent = {
       'With the mid carried in half-ticks, it loses on average under every rule: -US$7,708 a day under touch (t = -2.60) and -US$8,848 under the queue-proportional rule (t = -1.79).',
       'The first version rounded the mid down onto the bid, which kept the quoter short and made PnL track the market (58% of variance). Fixing the mid removed that link (R² 0.00) and left the losses.',
       'A more aggressive quoting rule, tuned on 10 days and tested once on 11, lost -US$70,928 a day against -US$5,003 for the baseline.',
-      'On CME euro and yen futures, with the order book rebuilt order by order: four quoting families chosen on January and tested once on July and August 2024, with member fees. None is profitable; the only significant result is a loss.',
+      'On CME euro and yen futures, with the order book rebuilt order by order: four quoting families chosen on January and tested once on July and August 2024, with member fees. None is significantly profitable; the only significant result is a loss.',
     ],
     caveats: [
       'Queue position is estimated, not exact.',
